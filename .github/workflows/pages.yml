@@ -42,9 +42,13 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
+      - name: wasm-bindgen version from Cargo.lock
+        id: wbg
+        shell: bash
+        run: echo "version=$(awk '/^name = "wasm-bindgen"$/ {getline; gsub(/version = |"/, ""); print; exit}' Cargo.lock)" >> "$GITHUB_OUTPUT"
       - uses: taiki-e/install-action@v2
         with:
-          tool: wasm-bindgen-cli@0.2.130
+          tool: wasm-bindgen-cli@${{ steps.wbg.outputs.version }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
