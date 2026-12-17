@@ -1,7 +1,7 @@
 <script lang="ts">
   import { store } from './lib/store.svelte';
   import { isTauri } from './lib/engine';
-  import { lockRegister, saveRegister } from './lib/actions';
+  import { lockRegister, openRegister, saveRegister } from './lib/actions';
   import Sidebar from './components/Sidebar.svelte';
   import Toasts from './components/Toasts.svelte';
   import DialogHost from './components/DialogHost.svelte';
@@ -13,6 +13,23 @@
   import LostView from './views/LostView.svelte';
   import AuditView from './views/AuditView.svelte';
   import SettingsView from './views/SettingsView.svelte';
+
+  // Open a register the app was launched with (file association).
+  $effect(() => {
+    if (!isTauri) return;
+    let unlisten: (() => void) | undefined;
+    void (async () => {
+      const { invoke } = await import('@tauri-apps/api/core');
+      const { listen } = await import('@tauri-apps/api/event');
+      const path = await invoke<string | null>('startup_file');
+      if (path && !store.project) void store.attempt(() => openRegister(path));
+      unlisten = await listen<string>('keytier://open', (e) => {
+        if (!store.project) void store.attempt(() => openRegister(e.payload));
+        else store.toast('Close the current register to open another', 'info');
+      });
+    })();
+    return () => unlisten?.();
+  });
 
   function onKey(e: KeyboardEvent) {
     const mod = e.ctrlKey || e.metaKey;

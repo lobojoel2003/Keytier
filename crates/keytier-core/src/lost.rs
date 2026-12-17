@@ -316,7 +316,8 @@ pub fn plans(p: &Project, copy_id: &str) -> Result<Vec<RekeyPlan>> {
                 }
             }
         }
-        let keys: Vec<KeyChange> = cand
+        let order = sys.index();
+        let mut keys: Vec<KeyChange> = cand
             .changes
             .iter()
             .filter_map(|(id, b)| {
@@ -329,6 +330,7 @@ pub fn plans(p: &Project, copy_id: &str) -> Result<Vec<RekeyPlan>> {
                 })
             })
             .collect();
+        keys.sort_by_key(|k| order.get(k.node_id.as_str()).copied().unwrap_or(usize::MAX));
         let changed: BTreeSet<&str> = keys.iter().map(|k| k.node_id.as_str()).collect();
         let recut: Vec<&crate::model::KeyCopy> = p
             .copies
