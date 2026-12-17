@@ -1,0 +1,19 @@
+[package]
+name = "keytier-wasm"
+description = "WebAssembly bindings of keytier-core for the Keytier web demo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+keytier-core.workspace = true
+# Must match the wasm-bindgen CLI version used in scripts/build-wasm.sh and CI.
+wasm-bindgen = "=0.2.130"

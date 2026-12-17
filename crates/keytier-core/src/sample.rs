@@ -233,8 +233,10 @@ pub fn demo(now: &str) -> Result<Project> {
                 }
             }
         }
-        // Teachers also get their own classroom's change key in practice; the
-        // master covers it, so the role keys are enough for the sample.
+        // One key per branch: skip keys already covered by a master they hold.
+        let covered = |n: &String, held: &[String]| sys.lineage(n).iter().skip(1).any(|a| held.contains(a));
+        let held = nodes.clone();
+        nodes.retain(|n| !covered(n, &held));
         for n in nodes {
             let ids = register::cut(&mut p, &n, 1, now)?;
             register::issue(&mut p, &ids[0], &person.id, now, None)?;

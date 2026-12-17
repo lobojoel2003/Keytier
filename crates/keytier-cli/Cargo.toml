@@ -1,0 +1,22 @@
+[package]
+name = "keytier-cli"
+description = "Command-line interface for Keytier master key planning and key registers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license = "GPL-3.0-or-later"
+publish = false
+build = "build.rs"
+
+[[bin]]
+name = "keytier"
+path = "src/main.rs"
+
+[dependencies]
+keytier-core.workspace = true
+serde_json.workspace = true
+clap = { version = "4", features = ["derive", "env", "wrap_help"] }
+rpassword = "7"
