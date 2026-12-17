@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Keytier",
+  "version": "../package.json",
+  "identifier": "io.github.lobojoel2003.keytier",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Keytier",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1100,
+        "minHeight": 680,
+        "center": true,
+        "dragDropEnabled": false,
+        "backgroundColor": "#0a1020"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Joel Stain Lobo",
+    "copyright": "Copyright © 2026 Joel Stain Lobo. GPL-3.0-or-later.",
+    "category": "Productivity",
+    "shortDescription": "Master key planning and a key register",
+    "longDescription": "Keytier plans master key hierarchies from your floor plan and staff roles, checks every bitting for cross-keying and manufacturer depth rules, shows what a lost key opens with the smallest rekey that closes the gap, and keeps an encrypted register of who holds which key with signed PDF receipts.",
+    "homepage": "https://github.com/lobojoel2003/Keytier",
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../../LICENSE",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["keytier"],
+        "name": "Keytier register",
+        "description": "Encrypted Keytier key register",
+        "role": "Editor",
+        "mimeType": "application/x-keytier"
+      }
+    ],
+    "linux": {
+      "deb": { "section": "utils" }
+    },
+    "windows": {
+      "nsis": { "installMode": "currentUser" }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    }
+  }
+}

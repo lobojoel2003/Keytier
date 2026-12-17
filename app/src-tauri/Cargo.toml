@@ -1,0 +1,27 @@
+[package]
+name = "keytier-app"
+description = "Keytier desktop app: master key planning and an encrypted key register"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license = "GPL-3.0-or-later"
+publish = false
+default-run = "keytier-app"
+
+[lib]
+name = "keytier_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+keytier-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
