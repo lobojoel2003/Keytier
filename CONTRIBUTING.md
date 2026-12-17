@@ -58,7 +58,9 @@ cd app && npm run check && npx playwright test
 3. `scripts/version.sh check vX.Y.Z`
 4. Commit, then `git tag -a vX.Y.Z -m "Keytier vX.Y.Z"` and `git push --follow-tags`.
 
-The release workflow builds and publishes everything from the tag.
+The release workflow builds and publishes everything from the tag. Without a local push you can also run
+**Actions → Release → Run workflow** with `vX.Y.Z`: it checks the versions and changelog, creates the
+annotated tag on the selected branch, and releases from it.
 
 ## License
 

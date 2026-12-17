@@ -227,7 +227,8 @@ scripts/version.sh check v0.2.0    # versions, tag and changelog agree
 git commit -am "Release v0.2.0" && git tag -a v0.2.0 -m "Keytier v0.2.0" && git push --follow-tags
 ```
 
-The tag triggers the release workflow: desktop installers for Windows, macOS and Linux, CLI archives, the web demo
+Pushing the tag triggers the release workflow (or run **Actions → Release → Run workflow** with the tag name, which
+creates the tag on the chosen branch after the same checks): desktop installers for Windows, macOS and Linux, CLI archives, the web demo
 bundle, `SHA256SUMS.txt` and provenance attestations, published with the changelog section as release notes.
 See [CHANGELOG.md](CHANGELOG.md).
 
