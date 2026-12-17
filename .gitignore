@@ -1,0 +1,23 @@
+# Build output
+/target/
+/dist/
+node_modules/
+/app/dist/
+/app/public/wasm/
+/app/src-tauri/target/
+/app/src-tauri/gen/schemas/
+/test-results/
+/playwright-report/
+/app/test-results/
+/app/playwright-report/
+
+# Never commit real registers or exports
+*.keytier
+*.keytier.bak
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

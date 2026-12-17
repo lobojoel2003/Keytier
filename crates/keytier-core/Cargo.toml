@@ -1,0 +1,28 @@
+[package]
+name = "keytier-core"
+description = "Master key system planning, bitting generation, cross-keying checks and an encrypted key register"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+license = "Apache-2.0"
+readme = "README.md"
+keywords = ["locksmith", "master-key", "bitting", "key-control", "security"]
+categories = ["algorithms", "cryptography"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+base64.workspace = true
+argon2 = { version = "0.6", default-features = false, features = ["alloc", "zeroize"] }
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc", "zeroize"] }
+ed25519-dalek = { version = "3", default-features = false, features = ["alloc", "zeroize"] }
+sha2 = "0.11"
+getrandom = "0.4"
+zeroize = { version = "1", features = ["derive"] }
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }
